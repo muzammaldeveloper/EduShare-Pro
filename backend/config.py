@@ -26,9 +26,6 @@ class Settings(BaseSettings):
     ADMIN_USERNAME: str = "admin"
     ADMIN_PASSWORD: str  # plain-text in .env → hashed at runtime via passlib
 
-    # ── Deployment ────────────────────────────────────────────────────────────
-    FRONTEND_URL: str = "http://localhost:3000"  # Vercel domain in production
-
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

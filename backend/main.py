@@ -2,18 +2,17 @@
 main.py — FastAPI application entry-point for EduShare Pro.
 
 Local:      uvicorn main:app --reload --port 8000
-Production: uvicorn main:app --host 0.0.0.0 --port $PORT
+Production: Launched via Dockerfile CMD on port 7860
 """
 
 from __future__ import annotations
 
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from config import get_settings
 from routers import admin, auth, public
-
-_settings = get_settings()
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Application
@@ -36,8 +35,10 @@ _origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 ]
-if _settings.FRONTEND_URL:
-    _origins.append(_settings.FRONTEND_URL.rstrip("/"))
+
+_frontend_url = os.environ.get("FRONTEND_URL", "")
+if _frontend_url:
+    _origins.append(_frontend_url.rstrip("/"))
 
 app.add_middleware(
     CORSMiddleware,
